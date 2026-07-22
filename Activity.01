@@ -2,3 +2,4 @@
 
 var antarctica = ee.Image("USGS/LIMA/MOSAIC")
 print(antarctica)
+Map.addLayer(antarctica, {min:0, max:10000})
