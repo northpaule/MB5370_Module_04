@@ -69,19 +69,25 @@ Map.setOptions('TERRAIN')
 //var snazzy = require("users/aazuspan/snazzy:styles");
 //snazzy.addStyle("https://snazzymaps.com/style/48750/blank-map", "Blank");
 
-// Map.setCenter(174.0638, -39.298, 11);
+Map.setCenter(174.0638, -39.298, 11);
 
 // Images
-var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
-print(dataset) //look at data properties
-Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
+//var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
+//print(dataset) //look at data properties
+//Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
 //use inspector tab to get information on pixel value
 
 
 // Features
+var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+Map.addLayer(wdpa, {color: 'darkgreen'})
 
-
-
+// Data attributes
+/* We can see properties and metadata information about the area we select
+Name: Egmont National Park
+Managed by: Department of Conservation
+Category: PA
+*/
 
 
 
