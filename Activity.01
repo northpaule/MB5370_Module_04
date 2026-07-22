@@ -1,5 +1,7 @@
 //Class activity
 
-var antarctica = ee.Image("USGS/LIMA/MOSAIC")
-print(antarctica)
-Map.addLayer(antarctica, {min:0, max:10000})
+//var antarctica = ee.Image("USGS/LIMA/MOSAIC")
+//print(antarctica)
+//Map.addLayer(antarctica, {min:0, max:10000})
+
+//could not find a single feature
