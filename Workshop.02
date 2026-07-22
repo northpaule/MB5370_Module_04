@@ -15,16 +15,16 @@ Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red'
 var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
 Map.addLayer(wdpa, {color: 'darkgreen'})
 
-print('No of protected area:', wdpa.size())
+// print('No of protected area:', wdpa.size())
 // there are 307004 protected areas
 
 // Metadata filters
-print(wdpa.first()) //looks at the first feature
-var iucn_pa = wdpa.filter(ee.Filter.eq('IUCN_CAT', 'II')); //filter by category
-Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks')
-//yellow shows cat II national parks while green does not, it shows the other categories
+// print(wdpa.first()) //looks at the first feature
+// var iucn_pa = wdpa.filter(ee.Filter.eq('IUCN_CAT', 'II')); //filter by category
+// Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks')
+// //yellow shows cat II national parks while green does not, it shows the other categories
 
-var iucn_pre1980 = wdpa.filter(ee.Filter.lt('STATUS_YR', 1980)); //filter by date
-Map.addLayer(iucn_pre1980, {color: 'white'}, 'PAs in 1980')
+// var iucn_pre1980 = wdpa.filter(ee.Filter.lt('STATUS_YR', 1980)); //filter by date
+// Map.addLayer(iucn_pre1980, {color: 'white'}, 'PAs in 1980')
 
 // Spatial filters
