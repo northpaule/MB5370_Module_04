@@ -1,0 +1,4 @@
+//Class activity
+
+var antarctica = ee.Image("USGS/LIMA/MOSAIC")
+print(antarctica)
