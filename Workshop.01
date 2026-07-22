@@ -1,13 +1,45 @@
-// Module_04 - Workshop_01
+//*********************************//
+// Module_04 - Workshop.01
+//*********************************//
+
+//*********************************//
+// Intro to Javascript
+//*********************************//
+
 print('Hello, World')
 
 // Learning about variables
-print('Hello, World'); //string
-var the_answer = 32; //number
+print('Hello, World'); //string (text)
+var the_answer = 32; //number, numeric, integer
+
 var city = 'Seoul';
 print(city);
+
 var population = 873965;
 print(population);
+
 //print allows us to get information about a variable
-print('The value for the population is:', population);
+print ('The value for the population is:', population);
+// note: print command can be taxing, best to remove the statements so the code can run better
+var cities = ['Seoul', 'Gangnam', 'Itaewon', 'Busan']; //list 
+// the list creates a numerical references to each item in the list
+print(cities);
+// the semicolon; is like the () in R, GEE needs it to know that the code is complete
+//JSON is a type of format kind of like markdown
+print('These cities are', cities)
+
+// Dictionaries or objects?
+var cityData = {
+  'city': 'Seoul', 
+  'coordinates': [37.566535, 126.977969], 
+  'population': 873965
+};
+print(cityData);
+
+// Functions
+//can be defined as a way to reuse code and make it easier to read
+var my_hello_function = function(string) {
+  return 'Hello ' + string + '!';
+};
+print(my_hello_function('world'));
 
