@@ -1,2 +1,13 @@
 // Module_04 - Workshop_01
 print('Hello, World')
+
+// Learning about variables
+print('Hello, World'); //string
+var the_answer = 32; //number
+var city = 'Seoul';
+print(city);
+var population = 873965;
+print(population);
+//print allows us to get information about a variable
+print('The value for the population is:', population);
+
