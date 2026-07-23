@@ -181,16 +181,19 @@ Map.addLayer(annualMeanTemperature, meanTemperatureVis, 'Mean Annual Temperature
 
 var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
   .filterDate('2017-01-01', '2017-12-31'); // only images from 2017
-var trueColour = landsat.select(['B4', 'B3', 'B2']);
+var trueColour = landsat.select(['B4', 'B3', 'B2']); //selected the RGB values to see a more realistic image
 var trueColourVis = {
   min: 0.0,
   max: 0.4,
 };
 Map.setCenter(146.746, -19.529, 9);
-//Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat');
+//Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat'); //shows LOTS o clouds
 
 //reducing clouds
-var LandsatMedian = trueColour.median()
+var LandsatMedian = trueColour.median() /*this creates a median composite
+since not all satellite images have clouds, we are creating a composite image where the mean value at each pixel is used,
+so its not really a filter even though it acts like one8
+trueColour.median() == looks at the reflectance of each pixel of each image*/
 Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
 
 
