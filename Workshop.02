@@ -41,4 +41,8 @@ print('Nb of PAs in NZ:', nz_pas.size())
 Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
 
 // 3.4 A note on programming in EE
-/*
+//similar to piping in R, we can link our steps into one chain
+var nz_national_parks = wdpa
+  .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
+  .filter(ee.Filter.bounds(nz)) //filter to nz only
+print('Number of National Parks in NZ:', nz_national_parks.size())
