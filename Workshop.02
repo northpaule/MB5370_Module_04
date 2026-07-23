@@ -71,10 +71,14 @@ var terrain = ee.Terrain.products(dataset);
 print('terrain', terrain )
 
 //make images from the bands we want
-var slope = ee.Terrain.slope(['slope']) 
-var hillshade = ee.Terrain.hillshade(['hillshade'])
-Map.addLayer(hillshade)
-Map.addLayer(slope, {palette: ['white', 'darkred', 'black'], min:0, max:45}, 'slope')
+var slope = ee.Terrain.slope(dataset);
+var hillshade = ee.Terrain.hillshade(dataset);
+
+Map.addLayer(hillshade, {}, 'Hillshade');
+Map.addLayer(slope,
+  {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
+  'Slope');
+
 
 
 
