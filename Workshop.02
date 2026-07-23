@@ -94,10 +94,37 @@ var slopeOutput = slope.reduceRegion({
 print('slopeOutput', slopeOutput);
 //the slope is 10.0418
 
+//clipping
+var taranakiSlope = slope.clip(taranaki);
 
+Map.addLayer(taranakiSlope,
+  {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
+  'taranaki slope');
 
+var slopeOutput2 = taranakiSlope.reduceRegion({
+  reducer: ee.Reducer.mean(), //mean of all slope pixel in the national park
+  geometry: taranaki,
+  scale: 90 //pixel size in m from metadata
+});
+print('SlopeOutput2', slopeOutput2)
+//the slope is also 10.0418
+// this step is kind of like clipping your raster to your polygon in GIS
 
+//maximum and minimum elevation
+var elevOutput_Max = dataset.reduceRegion({
+  reducer: ee.Reducer.max(), // we compute the max of all pixel values in the national park
+  geometry: taranaki,
+  scale:90 
+})
+print ('elevOutput_Max', elevOutput_Max)
 
+// Use reduce regions with a different reducer (min)
+var elevOutput_Min = dataset.reduceRegion({
+  reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 
+})
+print ('elevOutput_Min', elevOutput_Min)
 
 
 
