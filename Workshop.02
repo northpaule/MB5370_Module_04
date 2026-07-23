@@ -46,3 +46,4 @@ var nz_national_parks = wdpa
   .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
   .filter(ee.Filter.bounds(nz)) //filter to nz only
 print('Number of National Parks in NZ:', nz_national_parks.size())
+//there are 18 national parks (Cat II) in NZ
