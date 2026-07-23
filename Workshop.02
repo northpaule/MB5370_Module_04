@@ -117,17 +117,34 @@ var elevOutput_Max = dataset.reduceRegion({
   scale:90 
 })
 print ('elevOutput_Max', elevOutput_Max)
+//max == 2484
 
-// Use reduce regions with a different reducer (min)
 var elevOutput_Min = dataset.reduceRegion({
   reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park
   geometry: taranaki,
   scale:90 
 })
 print ('elevOutput_Min', elevOutput_Min)
+//min == 108
 
+//using a different reducer to do both at the same time
+var elevOutput_MinMax = dataset.reduceRegion({
+  reducer: ee.Reducer.minMax(), // we compute the mean of all slope pixel values in the national park
+  geometry: taranaki,
+  scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+})
+print ('elevOutput_MinMax', elevOutput_MinMax)
 
-
+// Get area of >1500m
+var areaGt1500m = elevGt1500 // binary 1 == yes
+  .multiply (ee.Image.pixelArea()) // get the area of each pixel
+  .reduceRegion({
+  reducer: ee.Reducer.sum(), // sum all pixel areas together
+  geometry: taranaki,
+  scale:90 
+})
+print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // in m2
+print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // in km2
 
 
 
