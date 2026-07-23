@@ -74,13 +74,25 @@ print('terrain', terrain )
 var slope = ee.Terrain.slope(dataset);
 var hillshade = ee.Terrain.hillshade(dataset);
 
-Map.addLayer(hillshade, {}, 'Hillshade');
-Map.addLayer(slope,
-  {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
-  'Slope');
+//Map.addLayer(hillshade, {}, 'Hillshade');
+//Map.addLayer(slope,
+//  {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
+//  'Slope');
 
+// 3.6 Region Reducers
+var taranaki = wdpa.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
+Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
+//reducer == zonal statistics
 
+//estimate mean slope
+var slopeOutput = slope.reduceRegion({
+  reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park
+  geometry: taranaki,
+  scale: 90 // pixel size in metres
+});
 
+print('slopeOutput', slopeOutput);
+//the slope is 10.0418
 
 
 
