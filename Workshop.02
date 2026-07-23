@@ -39,3 +39,6 @@ var nz_pas = wdpa.filter(ee.Filter.bounds(nz))
 print('Nb of PAs in NZ:', nz_pas.size())
 //there are 10120 PAs in New Zealand
 Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
+
+// 3.4 A note on programming in EE
+/*
