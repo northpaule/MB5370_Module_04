@@ -149,7 +149,26 @@
 
 
 // 3.7 Image Reducers
+var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
+print(dataset);
 
+// January and July
+var jan_climate = ee.Image('WORLDCLIM/V1/MONTHLY/01');
+var july_climate = ee.Image('WORLDCLIM/V1/MONTHLY/07');
+
+// Mean temperature (convert to °C)
+var jan_climate_avg = jan_climate.select('tavg').multiply(0.1);
+var july_climate_avg = july_climate.select('tavg').multiply(0.1);
+
+// Visualization
+var meanTemperatureVis = {
+  min: -40,
+  max: 30,
+  palette: ['blue', 'purple', 'cyan', 'green', 'yellow', 'red']
+};
+
+Map.addLayer(jan_climate_avg, meanTemperatureVis, 'January Mean Temp');
+Map.addLayer(july_climate_avg, meanTemperatureVis, 'July Mean Temp');
 
 
 
