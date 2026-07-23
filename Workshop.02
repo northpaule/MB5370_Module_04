@@ -1,49 +1,50 @@
-//*********************************//
-// Module_04 - Workshop.02
-//*********************************//
+// //*********************************//
+// // Module_04 - Workshop.02
+// //*********************************//
 
-//*********************************//
-// Filters and computation
-//*********************************//
+// //*********************************//
+// // Filters and computation
+// //*********************************//
 
-// 3.3 Filtering collections
-Map.setCenter(174.0638, -39.298, 11);
-var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
-//print(dataset) //look at data properties
-//Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
+// // 3.3 Filtering collections
+// Map.setCenter(174.0638, -39.298, 11);
+// var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
+// //print(dataset) //look at data properties
+// //Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
 
-var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
-//Map.addLayer(wdpa, {color: 'darkgreen'})
+// var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+// //Map.addLayer(wdpa, {color: 'darkgreen'})
 
-// print('No of protected area:', wdpa.size())
-// there are 307004 protected areas
+// // print('No of protected area:', wdpa.size())
+// // there are 307004 protected areas
 
-// Metadata filters
-// print(wdpa.first()) //looks at the first feature
-// var iucn_pa = wdpa.filter(ee.Filter.eq('IUCN_CAT', 'II')); //filter by category
-// Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks')
-// //yellow shows cat II national parks while green does not, it shows the other categories
+// // Metadata filters
+// // print(wdpa.first()) //looks at the first feature
+// // var iucn_pa = wdpa.filter(ee.Filter.eq('IUCN_CAT', 'II')); //filter by category
+// // Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks')
+// // //yellow shows cat II national parks while green does not, it shows the other categories
 
-// var iucn_pre1980 = wdpa.filter(ee.Filter.lt('STATUS_YR', 1980)); //filter by date
-// Map.addLayer(iucn_pre1980, {color: 'white'}, 'PAs in 1980')
+// // var iucn_pre1980 = wdpa.filter(ee.Filter.lt('STATUS_YR', 1980)); //filter by date
+// // Map.addLayer(iucn_pre1980, {color: 'white'}, 'PAs in 1980')
 
-// Spatial filters
-var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //filter by countries
-//print(countries)
-//Map.addLayer(countries)
-var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand')) //filter out nz
-//print(nz)
-Map.addLayer(nz, {color: 'lightblue'})
-//creating a spatial filter using ee.Filter.bonds()
-var nz_pas = wdpa.filter(ee.Filter.bounds(nz))
-print('Nb of PAs in NZ:', nz_pas.size())
-//there are 10120 PAs in New Zealand
-Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
+// // Spatial filters
+// var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //filter by countries
+// //print(countries)
+// //Map.addLayer(countries)
+// var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand')) //filter out nz
+// //print(nz)
+// Map.addLayer(nz, {color: 'lightblue'})
+// //creating a spatial filter using ee.Filter.bonds()
+// var nz_pas = wdpa.filter(ee.Filter.bounds(nz))
+// print('Nb of PAs in NZ:', nz_pas.size())
+// //there are 10120 PAs in New Zealand
+// Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
 
-// 3.4 A note on programming in EE
-//similar to piping in R, we can link our steps into one chain
-var nz_national_parks = wdpa
-  .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
-  .filter(ee.Filter.bounds(nz)) //filter to nz only
-print('Number of National Parks in NZ:', nz_national_parks.size())
-//there are 18 national parks (Cat II) in NZ
+// // 3.4 A note on programming in EE
+// //similar to piping in R, we can link our steps into one chain
+// var nz_national_parks = wdpa
+//   .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
+//   .filter(ee.Filter.bounds(nz)) //filter to nz only
+// print('Number of National Parks in NZ:', nz_national_parks.size())
+// //there are 18 national parks (Cat II) in NZ
+
