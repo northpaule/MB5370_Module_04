@@ -10,7 +10,7 @@
 Map.setCenter(174.0638, -39.298, 11);
 var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
 //print(dataset) //look at data properties
-//Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
+//Map.addLayer(dataset, {min:0, max:2000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
 
 var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
 //Map.addLayer(wdpa, {color: 'darkgreen'})
@@ -36,7 +36,7 @@ var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand')) //filte
 //Map.addLayer(nz, {color: 'lightblue'})
 //creating a spatial filter using ee.Filter.bonds()
 var nz_pas = wdpa.filter(ee.Filter.bounds(nz))
-print('Nb of PAs in NZ:', nz_pas.size())
+//print('Nb of PAs in NZ:', nz_pas.size())
 //there are 10120 PAs in New Zealand
 //Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
 
@@ -45,5 +45,52 @@ print('Nb of PAs in NZ:', nz_pas.size())
 var nz_national_parks = wdpa
   .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
   .filter(ee.Filter.bounds(nz)) //filter to nz only
-print('Number of National Parks in NZ:', nz_national_parks.size())
+//print('Number of National Parks in NZ:', nz_national_parks.size())
 //there are 18 national parks (Cat II) in NZ
+
+// 3.5 Computations on Images
+var elevationVis = { //created a elevationVis color scheme with a specific opacity
+  min:0, 
+  max:2000,
+  palette: ['darkblue', 'lightblue', 'red', 'white']};
+//Map.addLayer(dataset, elevationVis, 'Elevation', true, 0.6);
+var srtm_fixed = dataset.add(100) //adding a constant for correcting field error
+//Map.addLayer(srtm_fixed, elevationVis, 'Fixed SRTM')
+
+// threshold images
+var elevGt1500 = dataset.gt(1500) //gt == greaterThan
+//Map.addLayer(elevGt1500) //binary white == true
+
+var elevGt1500 = dataset.gt(1500).selfMask() //masking everything under 1500 m 
+//Map.addLayer(elevGt1500)
+Map.addLayer(elevGt1500.selfMask(), {palette:'fuchsia'}, 'gt 1500m', true, 0.7)
+
+// Complex image functions
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
