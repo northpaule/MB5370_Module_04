@@ -13,7 +13,7 @@ var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
 //Map.addLayer(dataset, {min:0, max:8000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
 
 var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
-Map.addLayer(wdpa, {color: 'darkgreen'})
+//Map.addLayer(wdpa, {color: 'darkgreen'})
 
 // print('No of protected area:', wdpa.size())
 // there are 307004 protected areas
