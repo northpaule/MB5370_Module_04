@@ -145,6 +145,7 @@ var areaGt1500m = elevGt1500 // binary 1 == yes
 })
 print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // in m2
 print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // in km2
+//Area of Taranaki above 1500m == 11.4744 km2 
 
 
 
