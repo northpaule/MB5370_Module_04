@@ -155,7 +155,7 @@ Map.add(legend);
 // 4.7 Add information panel
 var info = ui.Panel({style:{position:'top-right', width:'300px', padding:'10px'}});
 
-info.add(ui.Label('This map classifies major global deep ocean ecosystems using ETOPO1 bathymetry. Ecosystem categories are based on depth thresholds and terrain characteristics. Marine Protected Areas from the WDPA are included to provide conservation context.'));
+info.add(ui.Label('This map classifies the world global deep ocean ecosystems using ETOPO1 bathymetry. Ecosystem categories are based on depth thresholds and terrain characteristics. Marine Protected Areas from the WDPA are included to provide conservation context.'));
 Map.add(info);  
   
   
