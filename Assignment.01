@@ -94,8 +94,8 @@ Map.addLayer(subCanyon, {palette:['yellow']}, 'Submarine Canyons');
 
 
 // Part 3. Add a vector dataset
-var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons");
-
-print(wdpa.first());
-
-
+var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons"); //a vector is a feature
+var marineMPA = wdpa.filter(ee.Filter.inList('REALM', ['Marine'])); //isolate MPAs
+Map.addLayer(marineMPA, {color: 'lime'}, 'Marine Protected Areas');
+  /* there are still some PAs that appear on land, however, they are indeed classified
+  as 'marine' PAs based on my REALM qualifying feature*/
