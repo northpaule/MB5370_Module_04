@@ -67,7 +67,6 @@ Map.addLayer(depth, //testing bathymetry
 // Part 2. Building rasters
 // 2.1 Hadal Trenches & troughs
 var hadal = depth.lt(-6000).selfMask(); //isolating required depths lt '-6000ft'
-
 Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
   /*after a visual check, can see my areas of deep blue align with my 
   areas of darkred, which is a good sign*/
@@ -76,7 +75,9 @@ Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
 var abyssal = depth.gte(-6000).and(depth.lt(-3000)).selfMask(); //isolating gte AND lt '-6000, -3000ft'
 Map.addLayer(abyssal, {palette:['red']}, 'Abyssal Plains');
 
-// 2.3 Continental & Island Slopes  
+// 2.3 Continental & Island Slopes
+var contiIsl = depth.gte(-3000).and(depth.lt(-250)).selfMask(); //isolating gte AND lt '-3000, -250ft'
+Map.addLayer(contiIsl,{palette:['orange']}, 'Continental Slopes');
 
 
 
