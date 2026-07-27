@@ -35,14 +35,29 @@ Part 4. Visualise your map in a standalone earth engine script. We will turn you
 visualising it in a nice way is a high priority. Remember you can get colour codes from color brewer, coolors, or anywhere else you like 
 to build a categorical map of ecosystem types.
 
-Due date. This component of your e-portfolio is due the Friday following the workshop.
-Guidance. Please follow guidance in the Earth Engine guides here. To embed your app on eportfolio follow the embedding section of this
-excellent article on how to build an app by an Earth Engine Developer. Note: to add legends and so on you can use the .ui functions of 
-Earth Engine, again follow the guidance.
 */
 
+//*********************************//
 
-// 
+// Part 1. Importing ETOPO1 bathymetry
+var etopo = ee.Image("NOAA/NGDC/ETOPO1");
+
+var depth = etopo.select('bedrock'); //getting bedrock
+
+Map.centerObject(depth, 2);
+
+Map.addLayer(depth, //testing bathymetry
+{min: -8000,max: 3000,
+  palette: [
+    '081d58',
+    '225ea8',
+    '41b6c4',
+    'a1dab4',
+    'ffffcc',
+    '8c510a',
+    'd8b365',
+    'f6e8c3'
+  ]},'Bathymetry'); //colors from dark blue = deep ocean, light blue = shallow water, tan = land
 
 
 
