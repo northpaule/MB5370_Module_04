@@ -78,7 +78,9 @@ Map.addLayer(abyssal, {palette:['red']}, 'Abyssal Plains');
 // 2.3 Continental & Island Slopes
 var contiIsl = depth.gte(-3000).and(depth.lt(-250)).selfMask(); //isolating gte AND lt '-3000, -250ft'
 Map.addLayer(contiIsl,{palette:['orange']}, 'Continental Slopes');
-
+  /* areas appearing make sense based on the bathy layer
+  
+  
 
 
 
