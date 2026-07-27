@@ -72,24 +72,36 @@ Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
   areas of darkred, which is a good sign*/
   
 // 2.2 Abyssall Plains
-var abyssal = depth.gte(-6000).and(depth.lt(-3000)).selfMask(); //isolating gte AND lt '-6000, -3000ft'
+var abyssal = depth.gte(-6000).and(depth.lt(-3000)).selfMask(); //isolating gte AND lt '-6000, -3000m'
 Map.addLayer(abyssal, {palette:['red']}, 'Abyssal Plains');
 
 // 2.3 Continental & Island Slopes
-var contiIsl = depth.gte(-3000).and(depth.lt(-250)).selfMask(); //isolating gte AND lt '-3000, -250ft'
+var contiIsl = depth.gte(-3000).and(depth.lt(-250)).selfMask(); //isolating gte AND lt '-3000, -250m'
 Map.addLayer(contiIsl,{palette:['orange']}, 'Continental Slopes');
-  /* areas appearing make sense based on the bathy layer
+  // areas appearing in areas that make sense based on the bathy layer
   
+// 2.4 Submarine Canyons
+// Reproject bathymetry to a projected coordinate system (meters)
+var depthProj = depth.reproject({ //had to use AI for this one, could'nt figure out where the problem was
+  crs: 'EPSG:3857', scale: 1000});   // 1 km resolution
+
+var terrain = ee.Algorithms.Terrain(depthProj); // calculate terrain attributes from projected DEM
+var slope = terrain.select('slope');
+
+var subCanyon = depth.lt(-200).and(slope.gt(6)).selfMask(); // isolating dt '200m' AND 'slope > 6°'
+
+Map.addLayer(subCanyon, {palette:['yellow']}, 'Submarine Canyons');
+  /* On my first try, I didn't reproject the bathy and I wasn't able
+  to get a similar type of layer to the others. I used ChatGPT to troubleshoot. 
+  Now, I am confident my layer shows submarine canyons which respect the 
+  correct constraints. */
   
 
 
-
-
-
-
-
-
-
+// Part 3. Add a vector dataset
+var eez = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017"); // import EEZ
+  // I found this dataset very interesting, how far is 200 m really?
+  
 
 
 
