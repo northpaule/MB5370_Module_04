@@ -62,8 +62,10 @@ Map.addLayer(depth, //testing bathymetry
   although I am not sure if that's how it should be, or if it's an 
   error on my part */
   
+  
+  
 // Part 2. Building rasters
-// 2.1 Hadal Trenches and troughs
+// 2.1 Hadal Trenches & troughs
 var hadal = depth.lt(-6000).selfMask(); //isolating required depths lt '-6000ft'
 
 Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
@@ -73,7 +75,8 @@ Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
 // 2.2 Abyssall Plains
 var abyssal = depth.gte(-6000).and(depth.lt(-3000)).selfMask(); //isolating gte AND lt '-6000, -3000ft'
 Map.addLayer(abyssal, {palette:['red']}, 'Abyssal Plains');
-  
+
+// 2.3 Continental & Island Slopes  
 
 
 
