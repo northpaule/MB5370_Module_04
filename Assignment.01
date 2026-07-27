@@ -58,7 +58,9 @@ Map.addLayer(depth, //testing bathymetry
     'd8b365',
     'f6e8c3'
   ]},'Bathymetry'); //colors from dark blue = deep ocean, light blue = shallow water, tan = land
-  
+  /* some areas of bathy-bedrock seems to cover some ocean areas, 
+  although I am not sure if that's how it should be, or if it's an 
+  error on my part */
   
 // Part 2. Building rasters
 // 2.1 Hadal Trenches and troughs
