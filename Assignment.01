@@ -49,14 +49,14 @@ Map.centerObject(depth, 2);
 Map.addLayer(depth, //testing bathymetry
 {min: -8000,max: 3000,
   palette: [ //found a color palette online
-    '081d58',
-    '225ea8',
-    '41b6c4',
-    'a1dab4',
-    'ffffcc',
-    '8c510a',
-    'd8b365',
-    'f6e8c3'
+  '081d58',
+  '225ea8',
+  '41b6c4',
+  'a1dab4',
+  'ffffcc',
+  '8c510a',
+  'd8b365',
+  'f6e8c3'
   ]},'Bathymetry'); //colors from dark blue = deep ocean, light blue = shallow water, tan = land
   /* some areas of bathy-bedrock seems to cover some ocean areas, 
   although I am not sure if that's how it should be, or if it's an 
@@ -81,31 +81,21 @@ Map.addLayer(contiIsl,{palette:['orange']}, 'Continental Slopes');
   // areas appearing in areas that make sense based on the bathy layer
   
 // 2.4 Submarine Canyons
-// Reproject bathymetry to a projected coordinate system (meters)
-var depthProj = depth.reproject({ //had to use AI for this one, could'nt figure out where the problem was
-  crs: 'EPSG:3857', scale: 1000});   // 1 km resolution
+var deepOcean = depth.updateMask(depth.lt(-200)); //mask ocean deeper than 200 m
 
-var terrain = ee.Algorithms.Terrain(depthProj); // calculate terrain attributes from projected DEM
+var terrain = ee.Algorithms.Terrain(deepOcean); //calculate terrain on the masked image
 var slope = terrain.select('slope');
 
-var subCanyon = depth.lt(-200).and(slope.gt(6)).selfMask(); // isolating dt '200m' AND 'slope > 6°'
-
+var subCanyon = slope.gt(6).selfMask();
 Map.addLayer(subCanyon, {palette:['yellow']}, 'Submarine Canyons');
-  /* On my first try, I didn't reproject the bathy and I wasn't able
-  to get a similar type of layer to the others. I used ChatGPT to troubleshoot. 
-  Now, I am confident my layer shows submarine canyons which respect the 
-  correct constraints. */
-  
+  /* had to use AI to troubleshoot this one... At first, my layer 
+  would not display normally like the previous. AI suggested masking 
+  the dt zones first, which makes sense, I could'nt figure it out. */
 
 
 // Part 3. Add a vector dataset
-var eez = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017"); // import EEZ
-  // I found this dataset very interesting, how far is 200 m really?
-  
+var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons");
 
-
-
-
-
+print(wdpa.first());
 
 
