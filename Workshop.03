@@ -64,7 +64,11 @@ var nighttimeLightsVis = {min: 0, max: 60,
 
 
 var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_2deg'); //load the global 2 degree grid
-//Map.addLayer(grid, {color: 'blue'}, '2 grid');
+var gridOutline = grid.style({
+  color: 'blue',
+  fillColor: '00000000',
+  width: 0.5});
+Map.addLayer(gridOutline, {}, '2 grid');
 
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1'); //import coastline
 //Map.addLayer(coast, {color:'yellow'}, 'coastline');
@@ -76,28 +80,29 @@ var coastGrid = grid.filterBounds(coast); //isolate grid to coastlines
 
 // 4.4 Preparing for global analysis
 //Tip: Test your analysis before running it on a big area
-//var coastGridTest = grid.filterBounds(coast).filterBounds(geometry); //trace polygon then filter to it
+var coastGridTest = grid.filterBounds(coast).filterBounds(geometry); //trace polygon then filter to it
 //Map.addLayer(coastGridTest, {color: 'firebrick'}, 'coastal_grid_test');
 
 
 
 // 4.5 Global change
-var pop_change = population_2015.subtract(population_2000).clip(coastGridTest);
+var pop_change_test = population_2015.subtract(population_2000).clip(coastGridTest);
 //Map.addLayer(pop_change, {palette: ['red', 'black', 'lime'], min: -500, max: 500}, 'Population Change', true, 0.9);
 
-var nl_change = nl_2013.subtract(nl_2000).clip(coastGridTest);
+var nl_change_test = nl_2013.subtract(nl_2000).clip(coastGridTest);
 //Map.addLayer(nl_change, {palette: ['red', 'black', 'lime'], min: -50, max: 50}, 'Nightlight Change', true, 0.9);
 //Tip: use substract() tool to extract the historical pixel values from the recent pixel values
 
 
-var nl_changePerGrid = nl_change.reduceRegions({ //average change in nightlights per grid
+
+var nl_changePerGrid = nl_change_test.reduceRegions({ //average change in nightlights per grid
   collection: coastGridTest,
   reducer: ee.Reducer.mean(),
   scale: 1000});   //coarser = better speed
 //print('Nightlight change per grid cell', nl_changePerGrid.first());
 //mean = 6.935 
 
-var pop_changePerGrid = pop_change.reduceRegions({ //average change in population per grid
+var pop_changePerGrid = pop_change_test.reduceRegions({ //average change in population per grid
   collection: coastGridTest,
   reducer: ee.Reducer.mean(),
   scale: 1000});
@@ -108,10 +113,20 @@ var pop_changePerGrid = pop_change.reduceRegions({ //average change in populatio
 
 
 // 4.6 Scaling your analysis
+var pop_change_global = population_2015.subtract(population_2000);
+var nl_change_global = nl_2013.subtract(nl_2000);
 
+var pop_changePerGrid = pop_change_global.reduceRegions({ //changing the region to coasts (not the test)
+  collection: coastGrid,
+  reducer: ee.Reducer.mean(),
+  scale: 1000});
+Map.addLayer(pop_change_global, {palette: ['red', 'black', 'lime'], min: -500, max: 500},'Global Population Change', false); //false just in case is crashesss
 
-
-
+var nl_changePerGrid = nl_change_global.reduceRegions({
+  collection: coastGrid,
+  reducer: ee.Reducer.mean(),
+  scale: 1000});
+Map.addLayer(nl_change_global, {palette: ['red', 'black', 'lime'], min: -50, max: 50},'Global Nightlight Change', false);
 
 
 
