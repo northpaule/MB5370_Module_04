@@ -1,3 +1,17 @@
+/**** Start of imports. If edited, may not auto-convert in the playground. ****/
+var geometry = 
+    /* color: #1fd62d */
+    /* displayProperties: [
+      {
+        "type": "rectangle"
+      }
+    ] */
+    ee.Geometry.Polygon(
+        [[[113.65084833138259, 30.813937881710736],
+          [113.65084833138259, 21.02953294002768],
+          [125.86764520638259, 21.02953294002768],
+          [125.86764520638259, 30.813937881710736]]], null, false);
+/***** End of imports. If edited, may not auto-convert in the playground. *****/
 //*********************************//
 // Module_04 - Workshop.03
 //*********************************//
@@ -52,14 +66,34 @@ var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_2deg'); //load 
 //Map.addLayer(grid, {color: 'blue'}, '2 grid');
 
 var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1'); //import coastline
-Map.addLayer(coast, {color:'yellow'}, 'coastline');
+//Map.addLayer(coast, {color:'yellow'}, 'coastline');
 
 var coastGrid = grid.filterBounds(coast); //isolate grid to coastlines
-Map.addLayer(coastGrid, {color:'red'}, 'coastal_grid');
+//Map.addLayer(coastGrid, {color:'red'}, 'coastal_grid');
 
 
 
-// Preparing for global analysis
+// 4.4 Preparing for global analysis
+//Tip: Test your analysis before running it on a big area
+var coastGridTest = grid.filterBounds(coast).filterBounds(geometry); //trace polygon then filter to it
+Map.addLayer(coastGridTest, {color: 'firebrick'}, 'coastal_grid_test');
+
+
+
+// 4.5 Global change
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
