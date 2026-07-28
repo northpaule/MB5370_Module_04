@@ -1,6 +1,7 @@
 /**** Start of imports. If edited, may not auto-convert in the playground. ****/
 var geometry = 
     /* color: #1fd62d */
+    /* shown: false */
     /* displayProperties: [
       {
         "type": "rectangle"
@@ -33,8 +34,8 @@ var population_vis = {
   'max': 1000.0,
   'palette': ['ffffe7', '86a192', '509791', '307296', '2c4484', '000066'],
   'min': 0.0 };
-Map.addLayer(population_2000, population_vis, 'population_count_2000');
-Map.addLayer(population_2015, population_vis, 'population_count_2015');
+//Map.addLayer(population_2000, population_vis, 'population_count_2000');
+//Map.addLayer(population_2015, population_vis, 'population_count_2015');
 
 
 
@@ -57,8 +58,8 @@ var nl_2013 = ee.Image('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013')
 var nighttimeLightsVis = {min: 0, max: 60,
   palette: ['black', 'purple', 'blue', 'cyan', 'yellow', 'orange', 'red', 'white']};
 
-Map.addLayer(nl_2000, nighttimeLightsVis, 'nightlights_2000');
-Map.addLayer(nl_2013, nighttimeLightsVis, 'nightlights_2013');
+//Map.addLayer(nl_2000, nighttimeLightsVis, 'nightlights_2000');
+//Map.addLayer(nl_2013, nighttimeLightsVis, 'nightlights_2013');
 
 
 
@@ -89,9 +90,20 @@ Map.addLayer(nl_change, {palette: ['red', 'black', 'lime'], min: -50, max: 50}, 
 //Tip: use substract() tool to extract the historical pixel values from the recent pixel values
 
 
+var nl_changePerGrid = nl_change.reduceRegions({ //average change in nightlights per grid
+  collection: coastGridTest,
+  reducer: ee.Reducer.mean(),
+  scale: 1000});   //coarser = better speed
+//print('Nightlight change per grid cell', nl_changePerGrid.first());
+//mean = 6.935 
 
-
-
+var pop_changePerGrid = pop_change.reduceRegions({ //average change in population per grid
+  collection: coastGridTest,
+  reducer: ee.Reducer.mean(),
+  scale: 1000});
+//print('Population change per grid cell', pop_changePerGrid.first());
+//mean = 255.187
+//okay, that was pretty cool, I wish I had learned about this earlier in my degree!
 
 
 
