@@ -38,13 +38,29 @@ var nl_2000 = ee.Image('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F142000')
 var nl_2013 = ee.Image('NOAA/DMSP-OLS/NIGHTTIME_LIGHTS/F182013')
   .select(['avg_vis'], ['nightlight']);
 
-print('Nightlight 2000 processed', nl_2000);
+//print('Nightlight 2000 processed', nl_2000);
 
 var nighttimeLightsVis = {min: 0, max: 60,
   palette: ['black', 'purple', 'blue', 'cyan', 'yellow', 'orange', 'red', 'white']};
 
 Map.addLayer(nl_2000, nighttimeLightsVis, 'nightlights_2000');
 Map.addLayer(nl_2013, nighttimeLightsVis, 'nightlights_2013');
+
+
+
+var grid = ee.FeatureCollection('users/murrnick/mb5370/worldgrid_2deg'); //load the global 2 degree grid
+//Map.addLayer(grid, {color: 'blue'}, '2 grid');
+
+var coast = ee.FeatureCollection('projects/UQ_intertidal/dataMasks/naturalEarthCoastline_v1'); //import coastline
+Map.addLayer(coast, {color:'yellow'}, 'coastline');
+
+var coastGrid = grid.filterBounds(coast); //isolate grid to coastlines
+Map.addLayer(coastGrid, {color:'red'}, 'coastal_grid');
+
+
+
+// Preparing for global analysis
+
 
 
 
