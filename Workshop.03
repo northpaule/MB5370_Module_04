@@ -81,8 +81,12 @@ Map.addLayer(coastGridTest, {color: 'firebrick'}, 'coastal_grid_test');
 
 
 // 4.5 Global change
+var pop_change = population_2015.subtract(population_2000).clip(coastGridTest);
+Map.addLayer(pop_change, {palette: ['red', 'black', 'lime'], min: -500, max: 500}, 'Population Change', true, 0.9);
 
-
+var nl_change = nl_2013.subtract(nl_2000).clip(coastGridTest);
+Map.addLayer(nl_change, {palette: ['red', 'black', 'lime'], min: -50, max: 50}, 'Nightlight Change', true, 0.9);
+//Tip: use substract() tool to extract the historical pixel values from the recent pixel values
 
 
 
