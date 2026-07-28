@@ -107,6 +107,9 @@ var pop_changePerGrid = pop_change.reduceRegions({ //average change in populatio
 
 
 
+// 4.6 Scaling your analysis
+
+
 
 
 
