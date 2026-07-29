@@ -14,16 +14,45 @@ So we should calculate the area of coral habitat within snorkelling distance (80
 var distance = 800;
 
 Map.setOptions('SATELLITE');
-Map.setCenter( 151.914, -23.441, 17) //ouah this resolution is crazy!!
+//Map.setCenter( 151.914, -23.441, 17) //ouah this resolution is crazy!!
 
 
 
-// Research stations
+// 4.2 Defining research stations
 var HeronIsland = ee.Feature(ee.Geometry.Point([151.91400746,-23.44100605]), {station:'Heron Island'});
 var HamiltonIsland = ee.Feature(ee.Geometry.Point([148.95757924,-20.34639327]),{station:'Hamilton Island'});
 var LizardIsland = ee.Feature(ee.Geometry.Point([145.44647541,-14.66767257]), {station:'Lizard Island'});
 var DaydreamIsland = ee.Feature(ee.Geometry.Point([148.81555647,-20.25161732]), {station:'Daydream Island'});
 var OrpheusIsland = ee.Feature(ee.Geometry.Point([146.49992691,-18.63411616]), {station:'Orpheus Island'});
+
+var field_stations = ee.FeatureCollection([HeronIsland, HamiltonIsland, LizardIsland, DaydreamIsland, OrpheusIsland,]); //create feature collection
+//print('Research Stations', field_stations);
+  /* I've decided to not include 5 other random stations because I don't want this unknown data to impair my understanding 
+  of this workshop. I'll try again if I don't feel challenged enough, but I know my limits, this is still very new. */
+
+Map.addLayer(field_stations, {color:'red'}, 'Research Stations');
+Map.centerObject(field_stations,4);
+
+
+
+// 4.3 Import Allen Coral Atlas
+var ACA = ee.Image("ACA/reef_habitat/v2_0");
+//print("Allen Coral Atlas", ACA); //wow, I never new the ACA could be used this way
+
+//Map.addLayer(ACA, {}, 'Allen Coral Atlas');
+
+// 4.4 Filter coral habitat
+var benthic = ACA.select('benthic');
+//print('Benthic Layer', benthic); //looks good i think?
+
+var coral = benthic.eq(15);
+coral = coral.selfMask(); //remove non-coral
+
+Map.addLayer(coral, {palette:['yellow']}, 'Coral Habitat');
+
+
+
+
 
 
 
