@@ -96,9 +96,21 @@ var ranked = coralResults.sort('sum', false);
 
 
 
+//4.8 Exporting our results
+Export.table.toDrive({collection: ranked, description:'CoralAreaResults', fileNamePrefix: 'ResearchStations_CoralArea', fileFormat:'CSV'});
 
+var exportRegion = ee.Feature(bufferedStations.first()); 
+var exportImage = coral.clip(exportRegion); //clip the coral raster to that buffer
 
+Map.addLayer(exportImage, {palette:['yellow']}, 'Coral Export Image'); //see before exporting
 
+Export.image.toDrive({image: exportImage, description: 'CoralRaster', 
+  fileNamePrefix: 'HeronIslandCoral', region: exportRegion.geometry(), 
+  fileFormat: 'GeoTIFF', 
+  maxPixels: 1e13 // Prevent export size errors
+  });
 
+  /* I gotta say the whole exporting thing... Had to use AI. It was difficult to write the right thing
+  on the first try, and I had issues in the previous workshop as well. (execution failed) */
 
 
