@@ -52,8 +52,21 @@ Map.addLayer(coral, {palette:['yellow']}, 'Coral Habitat');
 
 
 
+// 4.5 Buffer sampling zone for one station
+var firstStation = ee.Feature(field_stations.first());
+var buffered = firstStation.buffer(distance);
+
+//Map.addLayer(buffered, {color:'blue'}, 'Test Buffer'); //it works!! 
 
 
+
+// 4.6 Apply buffer to all stations
+var bufferer = function(feature){return feature.buffer(distance);}; //create a buffer function
+
+var bufferedStations = field_stations.map(bufferer);
+//print(bufferedStations);
+
+Map.addLayer(bufferedStations,{color:'cyan'}, 'Buffered Stations'); //looks right to me
 
 
 
