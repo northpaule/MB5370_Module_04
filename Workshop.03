@@ -130,16 +130,18 @@ var nl_changePerGrid = nl_change_global.reduceRegions({
 Map.addLayer(nl_change_global, {palette: ['red', 'black', 'lime'], min: -50, max: 50},'Global Nightlight Change', false);
 
 //Exporting results
-Export.table.toAsset({
-  collection: pop_changePerGrid,
-  description: 'export_pop_toAsset',
-  assetId: 'pop_changePerGrid'});
+// Export.table.toAsset({
+//   collection: pop_changePerGrid,
+//   description: 'export_pop_toAsset',
+//   assetId: 'pop_changePerGrid'});
   
-Export.table.toAsset({
-  collection: nl_changePerGrid,
-  description: 'export_nl_toAsset',
-  assetId: 'nl_changePerGrid'});
-
+// Export.table.toAsset({
+//   collection: nl_changePerGrid,
+//   description: 'export_nl_toAsset',
+//   assetId: 'nl_changePerGrid'});
+  /* The exportation failed ㅠㅠㅠㅠㅠㅠㅠㅠㅠ  I can't seem to figure it out...
+  I can get the gist though, since i've computed the results here anyway. At least my workshop 04 
+  export did work! */
 
 
 
