@@ -1,5 +1,5 @@
 # MB5370_Module_04
-### **Globe Scale Analysis**
+### **Global Scale Analysis**
 
 Using *Google Earth Engine* and *JavaScript*, this module introduces cloud-based geospatial analysis through four practical workshops:
 1. A guided tour of Google Earth Engine (GEE)
