@@ -7,6 +7,32 @@
 //*********************************//
 
 
-/* Goal : Calculate the area of coral habitat within snorkelling distance (800 m) of each research station.
+/* Goal : We want to maximise the amount of coral we can sample while we spend our time on the field. 
+So we should calculate the area of coral habitat within snorkelling distance (800 m) of each research station. */
 
-// 5.
+// 4.1 Setting global variables
+var distance = 800;
+
+Map.setOptions('SATELLITE');
+Map.setCenter( 151.914, -23.441, 17) //ouah this resolution is crazy!!
+
+
+
+// Research stations
+var HeronIsland = ee.Feature(ee.Geometry.Point([151.91400746,-23.44100605]), {station:'Heron Island'});
+var HamiltonIsland = ee.Feature(ee.Geometry.Point([148.95757924,-20.34639327]),{station:'Hamilton Island'});
+var LizardIsland = ee.Feature(ee.Geometry.Point([145.44647541,-14.66767257]), {station:'Lizard Island'});
+var DaydreamIsland = ee.Feature(ee.Geometry.Point([148.81555647,-20.25161732]), {station:'Daydream Island'});
+var OrpheusIsland = ee.Feature(ee.Geometry.Point([146.49992691,-18.63411616]), {station:'Orpheus Island'});
+
+
+
+
+
+
+
+
+
+
+
+
