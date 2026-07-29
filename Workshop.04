@@ -70,6 +70,23 @@ Map.addLayer(bufferedStations,{color:'cyan'}, 'Buffered Stations'); //looks righ
 
 
 
+// 4.7 Calculate coral cover
+var coral_area = coral.multiply(ee.Image.pixelArea()); //
+
+var coralResults = coral_area.reduceRegions({collection: bufferedStations, reducer: ee.Reducer.sum(), scale:5}); //sum pixel inside each buffer
+//print('Coral Area Results', coralResults);
+/* Heron Island == 347124.97
+   Hamilton Island == 149934.92
+   Lizard Island == 115247.986
+   Daydream Island == 36620.711
+   Orpheus Island == 197374.064
+   This makes sense! I would have also expected Heron Island to
+   have the highest coral cover area. */
+
+var ranked = coralResults.sort('sum', false);
+print('Ranked Stations', ranked);
+
+
 
 
 
