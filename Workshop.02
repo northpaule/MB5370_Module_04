@@ -1,0 +1,209 @@
+// //*********************************//
+// // Module_04 - Workshop.02
+// //*********************************//
+
+// //*********************************//
+// // Filters and computation
+// //*********************************//
+
+// // 3.3 Filtering collections
+// Map.setCenter(174.0638, -39.298, 11);
+// var dataset = ee.Image("CGIAR/SRTM90_V4") //importing STRM data (DEM)
+// //print(dataset) //look at data properties
+// //Map.addLayer(dataset, {min:0, max:2000, palette: ['darkblue', 'lightblue', 'red', 'white']}, 'srtm') //can customize your own color scheme
+
+// var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons")
+// //Map.addLayer(wdpa, {color: 'darkgreen'})
+
+// // print('No of protected area:', wdpa.size())
+// // there are 307004 protected areas
+
+// // Metadata filters
+// // print(wdpa.first()) //looks at the first feature
+// // var iucn_pa = wdpa.filter(ee.Filter.eq('IUCN_CAT', 'II')); //filter by category
+// // Map.addLayer(iucn_pa, {color: 'yellow'}, 'National Parks')
+// // //yellow shows cat II national parks while green does not, it shows the other categories
+
+// // var iucn_pre1980 = wdpa.filter(ee.Filter.lt('STATUS_YR', 1980)); //filter by date
+// // Map.addLayer(iucn_pre1980, {color: 'white'}, 'PAs in 1980')
+
+// // Spatial filters
+// var countries = ee.FeatureCollection("USDOS/LSIB_SIMPLE/2017") //filter by countries
+// //print(countries)
+// //Map.addLayer(countries)
+// var nz = countries.filter(ee.Filter.equals('country_na', 'New Zealand')) //filter out nz
+// //print(nz)
+// //Map.addLayer(nz, {color: 'lightblue'})
+// //creating a spatial filter using ee.Filter.bonds()
+// var nz_pas = wdpa.filter(ee.Filter.bounds(nz))
+// //print('Nb of PAs in NZ:', nz_pas.size())
+// //there are 10120 PAs in New Zealand
+// //Map.addLayer(nz_pas, {color: "red"}, "NZ PAs only")
+
+// // 3.4 A note on programming in EE
+// //similar to piping in R, we can link our steps into one chain
+// var nz_national_parks = wdpa
+//   .filter(ee.Filter.eq('IUCN_CAT', 'II')) // filter by category
+//   .filter(ee.Filter.bounds(nz)) //filter to nz only
+// //print('Number of National Parks in NZ:', nz_national_parks.size())
+// //there are 18 national parks (Cat II) in NZ
+
+// // 3.5 Computations on Images
+// var elevationVis = { //created a elevationVis color scheme with a specific opacity
+//   min:0, 
+//   max:2000,
+//   palette: ['darkblue', 'lightblue', 'red', 'white']};
+// //Map.addLayer(dataset, elevationVis, 'Elevation', true, 0.6);
+// var srtm_fixed = dataset.add(100) //adding a constant for correcting field error
+// //Map.addLayer(srtm_fixed, elevationVis, 'Fixed SRTM')
+
+// // threshold images
+// var elevGt1500 = dataset.gt(1500) //gt == greaterThan
+// //Map.addLayer(elevGt1500) //binary white == true
+
+// var elevGt1500 = dataset.gt(1500).selfMask() //masking everything under 1500 m 
+// //Map.addLayer(elevGt1500)
+// Map.addLayer(elevGt1500.selfMask(), {palette:'fuchsia'}, 'gt 1500m', true, 0.7)
+
+// // Complex image functions
+// // Use terrain, an algorithm that returns several topographic variables from an elevation image
+// var terrain = ee.Terrain.products(dataset);
+// print('terrain', terrain )
+
+// //make images from the bands we want
+// var slope = ee.Terrain.slope(dataset);
+// var hillshade = ee.Terrain.hillshade(dataset);
+
+// //Map.addLayer(hillshade, {}, 'Hillshade');
+// //Map.addLayer(slope,
+// //  {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
+// //  'Slope');
+
+// // 3.6 Region Reducers
+// var taranaki = wdpa.filter(ee.Filter.eq('NAME', 'Egmont National Park'));
+// Map.addLayer(taranaki, {color: 'orange'}, 'Mt Taranaki')
+// //reducer == zonal statistics
+
+// //estimate mean slope
+// var slopeOutput = slope.reduceRegion({
+//   reducer: ee.Reducer.mean(), // we compute the mean of all slope pixel values in the national park
+//   geometry: taranaki,
+//   scale: 90 // pixel size in metres
+// });
+
+// print('slopeOutput', slopeOutput);
+// //the slope is 10.0418
+
+// //clipping
+// var taranakiSlope = slope.clip(taranaki);
+
+// Map.addLayer(taranakiSlope,
+//   {palette: ['white', 'darkred', 'black'], min: 0, max: 45},
+//   'taranaki slope');
+
+// var slopeOutput2 = taranakiSlope.reduceRegion({
+//   reducer: ee.Reducer.mean(), //mean of all slope pixel in the national park
+//   geometry: taranaki,
+//   scale: 90 //pixel size in m from metadata
+// });
+// print('SlopeOutput2', slopeOutput2)
+// //the slope is also 10.0418
+// // this step is kind of like clipping your raster to your polygon in GIS
+
+// //maximum and minimum elevation
+// var elevOutput_Max = dataset.reduceRegion({
+//   reducer: ee.Reducer.max(), // we compute the max of all pixel values in the national park
+//   geometry: taranaki,
+//   scale:90 
+// })
+// print ('elevOutput_Max', elevOutput_Max)
+// //max == 2484
+
+// var elevOutput_Min = dataset.reduceRegion({
+//   reducer: ee.Reducer.min(), // we compute the min of all slope pixel values in the national park
+//   geometry: taranaki,
+//   scale:90 
+// })
+// print ('elevOutput_Min', elevOutput_Min)
+// //min == 108
+
+// //using a different reducer to do both at the same time
+// var elevOutput_MinMax = dataset.reduceRegion({
+//   reducer: ee.Reducer.minMax(), // we compute the mean of all slope pixel values in the national park
+//   geometry: taranaki,
+//   scale:90 // pixel size in metres - get this from the metadata (ie. search for it)
+// })
+// print ('elevOutput_MinMax', elevOutput_MinMax)
+
+// //get area of >1500m
+// var areaGt1500m = elevGt1500 // binary 1 == yes
+//   .multiply (ee.Image.pixelArea()) // get the area of each pixel
+//   .reduceRegion({
+//   reducer: ee.Reducer.sum(), // sum all pixel areas together
+//   geometry: taranaki,
+//   scale:90 
+// })
+// print ('The area of Taranaki above 1500m (m2)', areaGt1500m) // in m2
+// print ('The area of Taranaki above 1500m (km2)', ee.Number(areaGt1500m.get('elevation')).divide(1000 * 1000)) // in km2
+// //Area of Taranaki above 1500m == 11.4744 km2 
+
+
+// 3.7 Image Reducers
+var dataset = ee.ImageCollection('WORLDCLIM/V1/MONTHLY');
+print(dataset);
+
+// January and July
+var jan_climate = ee.Image('WORLDCLIM/V1/MONTHLY/01');
+var july_climate = ee.Image('WORLDCLIM/V1/MONTHLY/07');
+
+// Mean temperature (convert to °C)
+var jan_climate_avg = jan_climate.select('tavg').multiply(0.1);
+var july_climate_avg = july_climate.select('tavg').multiply(0.1);
+
+// Visualization
+var meanTemperatureVis = {
+  min: -40,
+  max: 30,
+  palette: ['blue', 'purple', 'cyan', 'green', 'yellow', 'red']
+};
+
+//Map.addLayer(jan_climate_avg, meanTemperatureVis, 'January Mean Temp');
+//Map.addLayer(july_climate_avg, meanTemperatureVis, 'July Mean Temp');
+
+// We want to reduce to get the yearly average
+var annualMeanTemperature = dataset
+  .select('tavg')
+  .mean() // this is the reducer
+  .multiply(0.1); // scale pixels to real values
+
+Map.setCenter(71.7, 52.4, 3);
+Map.addLayer(annualMeanTemperature, meanTemperatureVis, 'Mean Annual Temperature');
+
+var landsat = ee.ImageCollection('LANDSAT/LC08/C02/T1_TOA')
+  .filterDate('2017-01-01', '2017-12-31'); // only images from 2017
+var trueColour = landsat.select(['B4', 'B3', 'B2']); //selected the RGB values to see a more realistic image
+var trueColourVis = {
+  min: 0.0,
+  max: 0.4,
+};
+Map.setCenter(146.746, -19.529, 9);
+//Map.addLayer(trueColour, trueColourVis, 'True Colour Landsat'); //shows LOTS o clouds
+
+//reducing clouds
+var LandsatMedian = trueColour.median() /*this creates a median composite
+since not all satellite images have clouds, we are creating a composite image where the mean value at each pixel is used,
+so its not really a filter even though it acts like one8
+trueColour.median() == looks at the reflectance of each pixel of each image*/
+Map.addLayer(LandsatMedian, trueColourVis, 'True Color Median');
+
+
+
+
+
+
+
+
+
+
+
+

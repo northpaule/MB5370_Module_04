@@ -1,0 +1,167 @@
+//*********************************//
+// Module_04 - Assignment: Mapping the World's Deep Ocean Ecosystems
+//*********************************//
+
+//*********************************//
+// Paule Mathieu
+//*********************************//
+
+/* Task Description
+Assignment. Mapping the world’s deep ocean ecosystems.
+
+Recently, the IUCN has established the global ecosystem typology. This typology now allows us to map all ecosystems on Earth. However, 
+there is no reliable map yet of the world’s deep ocean ecosystems. This means it’s impossible to assess global conservation targets set 
+by the Convention on BIological Diversity, which require information on how much of each ecosystem type on earth is within a protected 
+area. 
+
+Your task is to build this map of the world’s major deep ocean ecosystems.
+
+Part 1. Import the data. Here I suggest you use ETOPO1, though there may be some other datasets available in Earth Engine. 
+You can use the ‘bedrock’ band of this dataset.
+
+Part 2. Build a raster map of each of the following major ecosystem types. You will need to use the gt and lt functions for images. 
+Hint, you can even combine them into one statement using the .and() function. Don’t forget .selfMask() can help remove the ‘not’ areas 
+from your map, like land.
+- Hadal trenches and troughs (>6000m)
+- Abyssal plains (3000-6000m)
+- Continental and island slopes (250-3000m)
+- Submarine canyons (deeper than 200m, slopes of >6 degrees
+
+Part 3. Add at least one vector dataset to your map. Search the Earth Engine catalogue (or the internet) for at least one useful vector 
+dataset that helps a user understand the distribution of some other key feature of the ocean. Examples of this include protected areas, 
+country EEZ’s, fishing area, high seas, hydrothermal vents and so on.
+
+Part 4. Visualise your map in a standalone earth engine script. We will turn your map into an app for our e-portfolios. That means 
+visualising it in a nice way is a high priority. Remember you can get colour codes from color brewer, coolors, or anywhere else you like 
+to build a categorical map of ecosystem types.
+
+*/
+
+//*********************************//
+
+// Part 1. Importing ETOPO1 bathymetry
+var etopo = ee.Image("NOAA/NGDC/ETOPO1");
+
+var depth = etopo.select('bedrock'); //getting bedrock
+
+//Map.centerObject(depth, 2);
+
+/*Map.addLayer(depth, //testing bathymetry
+{min: -8000,max: 3000,
+  palette: [ //found a color palette online
+  '081d58',
+  '225ea8',
+  '41b6c4',
+  'a1dab4',
+  'ffffcc',
+  '8c510a',
+  'd8b365',
+  'f6e8c3'
+  ]},'Bathymetry'); */ //colors from dark blue = deep ocean, light blue = shallow water, tan = land
+  /* some areas of bathy-bedrock seems to cover some ocean areas, 
+  although I am not sure if that's how it should be, or if it's an 
+  error on my part */
+  
+  
+  
+// Part 2. Building rasters
+// 2.1 Hadal Trenches & troughs
+var hadal = depth.lt(-6000).selfMask(); //isolating required depths lt '-6000ft'
+//Map.addLayer(hadal, {palette:['darkred']}, 'Hadal Trenches');
+  /*after a visual check, can see my areas of deep blue align with my 
+  areas of darkred, which is a good sign*/
+  
+// 2.2 Abyssall Plains
+var abyssal = depth.gte(-6000).and(depth.lt(-3000)).selfMask(); //isolating gte AND lt '-6000, -3000m'
+//Map.addLayer(abyssal, {palette:['red']}, 'Abyssal Plains');
+
+// 2.3 Continental & Island Slopes
+var contiIsl = depth.gte(-3000).and(depth.lt(-250)).selfMask(); //isolating gte AND lt '-3000, -250m'
+//Map.addLayer(contiIsl,{palette:['orange']}, 'Continental Slopes');
+  // areas appearing in areas that make sense based on the bathy layer
+  
+// 2.4 Submarine Canyons
+var deepOcean = depth.updateMask(depth.lt(-200)); //mask ocean deeper than 200 m
+
+var terrain = ee.Algorithms.Terrain(deepOcean); //calculate terrain on the masked image
+var slope = terrain.select('slope');
+
+var subCanyon = slope.gt(6).selfMask();
+//Map.addLayer(subCanyon, {palette:['yellow']}, 'Submarine Canyons');
+  /* had to use AI to troubleshoot this one... At first, my layer 
+  would not display normally like the previous. AI suggested masking 
+  the dt zones first, which makes sense, I could'nt figure it out. */
+
+
+
+// Part 3. Add a vector dataset
+var wdpa = ee.FeatureCollection("WCMC/WDPA/current/polygons"); //a vector is a feature
+var marineMPA = wdpa.filter(ee.Filter.inList('REALM', ['Marine'])); //isolate MPAs
+//Map.addLayer(marineMPA, {color: 'lime'}, 'Marine Protected Areas');
+  /* there are still some PAs that appear on land, however, they are indeed classified
+  as 'marine' PAs based on my REALM qualifying feature
+  I chose the wdpa layer because I could not find a layer of hydrothermal vents
+  although it would be really cool to see where those are in regards to the deeper areas */
+  
+  
+  
+// Part 4. Presentation
+// 4.1 Deep ocean ecosystems
+var hadalVis = {palette: ['#54278f']}; //deep purple
+var abyssalVis = {palette: ['#2171b5']}; // deep blue
+var contiIslVis = {palette: ['#41b6c4']}; // turquoise
+var subCanyonVis = {palette: ['#f03b20']}; // orange-red
+
+// 4.2 Re-add layers in presentation order
+Map.addLayer( //hide original bathymetry layer
+  depth, {min: -8000, max: 3000, palette: ['081d58', '225ea8', '41b6c4', 'a1dab4', 'ffffcc', '8c510a']},
+  'ETOPO1 Bathymetry', false);
+  
+Map.addLayer(hadal,hadalVis, 'Hadal Trenches (>6000 m)');
+Map.addLayer(abyssal, abyssalVis, 'Abyssal Plains (3000-6000 m)');
+Map.addLayer(contiIsl, contiIslVis, 'Continental & Island Slopes (250-3000 m)');
+Map.addLayer(subCanyon,subCanyonVis, 'Submarine Canyons');
+
+// 4.3 Marine Protected Areas
+var mpaOutline = marineMPA.style({ color: '00FF66', fillColor: '00000000', width: 1});
+Map.addLayer(mpaOutline, {}, 'Marine Protected Areas');
+  //so can 'see-through'
+
+// 4.4 Set map view
+Map.setCenter(0, 0, 2);
+
+// 4.5 Set title
+var title = ui.Label('World Deep Ocean Ecosystem Classification',
+  {fontSize: '24px', fontWeight: 'bold', padding: '10px'});
+Map.add(title);
+
+// 4.6 Add legend
+var legend = ui.Panel({style: {position: 'bottom-left', padding: '10px'}});
+legend.add(ui.Label({value: 'Legend', style:{fontWeight:'bold', fontSize:'16px'}}));
+function addLegend(color, name){
+var colourBox = ui.Label('', {backgroundColor: color,padding:'8px', margin:'0 0 4px 0'});
+var label = ui.Label(name);
+var row = ui.Panel([colourBox,label], ui.Panel.Layout.Flow('horizontal')); 
+legend.add(row);} 
+
+addLegend('#54278f', 'Hadal Trenches (>6000 m)' );
+addLegend('#2171b5', 'Abyssal Plains (3000-6000 m)');
+addLegend('#41b6c4', 'Continental & Island Slopes (250-3000 m)');
+addLegend('#f03b20', 'Submarine Canyons');
+
+addLegend('#00FF66', 'Marine Protected Areas');
+Map.add(legend);
+
+// 4.7 Add information panel
+var info = ui.Panel({style:{position:'top-right', width:'300px', padding:'10px'}});
+
+info.add(ui.Label('This map classifies the world global deep ocean ecosystems using ETOPO1 bathymetry. Ecosystem categories are based on depth thresholds and terrain characteristics. Marine Protected Areas from the WDPA are included to provide conservation context.'));
+Map.add(info);  
+  
+  
+  
+  
+  
+  
+  
+  
